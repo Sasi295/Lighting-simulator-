@@ -1,0 +1,6 @@
+{
+  "name": "Lightning Flash",
+  "description": "Mobile flash lightning effect simulator for dramatic photography sessions and storm lighting effects.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

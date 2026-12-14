@@ -1,4 +1,4 @@
-package com.example
+﻿package com.example
 
 import android.os.Bundle
 import android.view.WindowManager
@@ -22,7 +22,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
-        // Keep screen awake during photoshoot sessions
+        // Keep the screen awake during photo sessions so the simulator remains ready.
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
 
         setContent {
@@ -37,8 +37,17 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    override fun onPause() {
+        super.onPause()
+        // Stop active loops/flashes when the app leaves the foreground.
+        viewModel.stopAutoStorm()
+        viewModel.cancelCountdown()
+        viewModel.flashController.release()
+    }
+
     override fun onDestroy() {
         super.onDestroy()
+        window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         viewModel.flashController.release()
     }
 }

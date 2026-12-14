@@ -1,3 +1,38 @@
-<resources>
+﻿<resources>
     <string name="app_name">Lightning Flash</string>
+    <string name="app_tagline">Studio Strobe Simulator</string>
+    <string name="hero_badge">LIGHTNING SIMULATOR</string>
+    <string name="hero_title">Atmospheric Storm Flash</string>
+    <string name="hero_subtitle">Multi-burst discharge sequences for dramatic photography</string>
+
+    <string name="action_reset_counter">Reset strike counter</string>
+    <string name="action_open_guide">Open photography guide</string>
+    <string name="action_exit_softbox">Exit softbox mode</string>
+    <string name="action_cancel_countdown">Cancel countdown</string>
+
+    <string name="softbox_title">Full Screen Softbox</string>
+    <string name="softbox_hint">Tap anywhere on the screen to trigger a lightning strike</string>
+    <string name="softbox_full_button">FULL SOFTBOX</string>
+
+    <string name="section_capture_mode">CAPTURE MODE</string>
+    <string name="section_shutter_delay">SHUTTER DELAY TIMER</string>
+    <string name="section_light_emitter">LIGHT EMITTER</string>
+    <string name="section_discharge_profiles">DISCHARGE PROFILES</string>
+    <string name="section_repeat_interval">STRIKE REPEAT INTERVAL</string>
+    <string name="section_sensory">SENSORY &amp; AMBIANCE</string>
+    <string name="section_color_temperature">COLOR TEMPERATURE PRESET</string>
+
+    <string name="label_syncing_flash">SYNCING FLASH</string>
+    <string name="label_flash">FLASH</string>
+    <string name="label_strike">STRIKE</string>
+    <string name="label_stop_auto">STOP AUTO SIMULATION</string>
+    <string name="label_start_auto">START AUTO STORM LOOP</string>
+
+    <string name="toggle_sound_title">Synchronized Thunder Audio</string>
+    <string name="toggle_sound_on">Acoustic rumble synced with flash duration</string>
+    <string name="toggle_sound_off">Muted for silent studio sets</string>
+
+    <string name="toggle_haptics_title">Haptic Lightning Rumble</string>
+    <string name="toggle_haptics_on">Tactile discharge impulse feedback</string>
+    <string name="toggle_haptics_off">Haptics disabled</string>
 </resources>

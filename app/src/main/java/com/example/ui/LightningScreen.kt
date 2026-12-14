@@ -1,4 +1,4 @@
-package com.example.ui
+﻿package com.example.ui
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
@@ -24,16 +24,13 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.material.icons.filled.HelpOutline
-import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.WbSunny
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -50,6 +47,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -65,14 +63,15 @@ import com.example.ui.theme.LightningSurface
 import com.example.ui.theme.LightningSurfaceVariant
 import com.example.ui.theme.TextPrimary
 import com.example.ui.theme.TextSecondary
-import com.example.ui.theme.TextTertiary
 
 /**
- * Main Atmospheric Lightning Studio Screen:
- * - High-energy storm visualizer
- * - Real-time pulse waveform monitor
- * - Multi-burst discharge presets and auto simulation
- * - Studio softbox and synchronized audio / rumble controls
+ * Main Lightning Flash studio screen.
+ *
+ * Includes:
+ * - storm-style hero banner
+ * - live strike visualizer/telemetry
+ * - strike controls, presets, and sensory settings
+ * - full-screen softbox mode + flash overlay
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -87,7 +86,6 @@ fun LightningScreen(
 
     Box(modifier = modifier.fillMaxSize()) {
         if (uiState.isLightPanelMode) {
-            // Dedicated Full-Screen Softbox Light Panel
             FullScreenLightPanel(
                 uiState = uiState,
                 isScreenFlashActive = isScreenFlashActive,
@@ -96,7 +94,6 @@ fun LightningScreen(
                 onExitPanel = { viewModel.setLightPanelMode(false) }
             )
         } else {
-            // Main Studio Screen
             Scaffold(
                 topBar = {
                     TopAppBar(
@@ -119,13 +116,13 @@ fun LightningScreen(
                                 Spacer(modifier = Modifier.width(10.dp))
                                 Column {
                                     Text(
-                                        text = "Lightning Flash",
+                                        text = stringResource(R.string.app_name),
                                         fontSize = 18.sp,
                                         fontWeight = FontWeight.Bold,
                                         color = TextPrimary
                                     )
                                     Text(
-                                        text = "Studio Strobe Simulator",
+                                        text = stringResource(R.string.app_tagline),
                                         fontSize = 11.sp,
                                         color = TextSecondary
                                     )
@@ -144,7 +141,7 @@ fun LightningScreen(
                                 Box(contentAlignment = Alignment.Center) {
                                     Icon(
                                         imageVector = Icons.Default.Refresh,
-                                        contentDescription = "Reset strike counter",
+                                        contentDescription = stringResource(R.string.action_reset_counter),
                                         tint = TextPrimary,
                                         modifier = Modifier.size(20.dp)
                                     )
@@ -165,7 +162,7 @@ fun LightningScreen(
                                 Box(contentAlignment = Alignment.Center) {
                                     Icon(
                                         imageVector = Icons.Default.HelpOutline,
-                                        contentDescription = "Photo session guide",
+                                        contentDescription = stringResource(R.string.action_open_guide),
                                         tint = LightningCyan,
                                         modifier = Modifier.size(20.dp)
                                     )
@@ -194,10 +191,8 @@ fun LightningScreen(
                             .padding(horizontal = 16.dp, vertical = 8.dp),
                         verticalArrangement = Arrangement.spacedBy(16.dp)
                     ) {
-                        // Atmospheric Storm Hero Card
                         AtmosphericHeroBannerCard()
 
-                        // Telemetry & Waveform Visualizer
                         LightningVisualizer(
                             preset = uiState.selectedPreset,
                             isStriking = uiState.isStriking,
@@ -207,7 +202,6 @@ fun LightningScreen(
                             isHardwareAvailable = uiState.isHardwareFlashAvailable
                         )
 
-                        // Studio Controls
                         LightningControls(
                             uiState = uiState,
                             onInstantStrike = { viewModel.triggerInstantStrike() },
@@ -230,7 +224,7 @@ fun LightningScreen(
             }
         }
 
-        // Full screen flash overlay for screen softbox bursts
+        // Full-screen flash overlay for screen/dual strike bursts.
         AnimatedVisibility(
             visible = isScreenFlashActive,
             enter = fadeIn(),
@@ -244,7 +238,6 @@ fun LightningScreen(
             )
         }
 
-        // Photography Tips Dialog
         if (uiState.showTipsDialog) {
             PhotographyGuideDialog(
                 onDismiss = { viewModel.setShowTipsDialog(false) }
@@ -265,12 +258,11 @@ private fun AtmosphericHeroBannerCard() {
     ) {
         Image(
             painter = painterResource(id = R.drawable.img_storm_hero),
-            contentDescription = "Storm lightning photography",
+            contentDescription = "Storm lightning photography backdrop",
             modifier = Modifier.fillMaxSize(),
             contentScale = ContentScale.Crop
         )
 
-        // Gradient overlay for readability
         Box(
             modifier = Modifier
                 .fillMaxSize()
@@ -298,7 +290,7 @@ private fun AtmosphericHeroBannerCard() {
                     .padding(horizontal = 8.dp, vertical = 3.dp)
             ) {
                 Text(
-                    text = "LIGHTNING SIMULATOR",
+                    text = stringResource(R.string.hero_badge),
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Bold,
                     color = LightningCyan,
@@ -307,13 +299,13 @@ private fun AtmosphericHeroBannerCard() {
             }
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = "Atmospheric Storm Flash",
+                text = stringResource(R.string.hero_title),
                 fontSize = 17.sp,
                 fontWeight = FontWeight.Bold,
                 color = TextPrimary
             )
             Text(
-                text = "Multi-burst discharge sequence for camera effects",
+                text = stringResource(R.string.hero_subtitle),
                 fontSize = 12.sp,
                 color = TextSecondary
             )
@@ -356,14 +348,14 @@ private fun FullScreenLightPanel(
             )
             Spacer(modifier = Modifier.height(16.dp))
             Text(
-                text = "Full Screen Softbox",
+                text = stringResource(R.string.softbox_title),
                 fontSize = 22.sp,
                 fontWeight = FontWeight.Bold,
                 color = TextPrimary
             )
             Spacer(modifier = Modifier.height(6.dp))
             Text(
-                text = "Tap anywhere on the screen to trigger lightning strike",
+                text = stringResource(R.string.softbox_hint),
                 fontSize = 13.sp,
                 color = TextSecondary
             )
@@ -380,14 +372,14 @@ private fun FullScreenLightPanel(
                     modifier = Modifier.padding(horizontal = 20.dp, vertical = 10.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Default.ArrowBack,
+                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                         contentDescription = null,
                         tint = TextPrimary,
                         modifier = Modifier.size(16.dp)
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = "Exit Softbox Mode",
+                        text = stringResource(R.string.action_exit_softbox),
                         fontSize = 13.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = TextPrimary

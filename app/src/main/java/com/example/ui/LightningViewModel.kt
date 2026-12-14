@@ -1,4 +1,4 @@
-package com.example.ui
+﻿package com.example.ui
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
@@ -34,7 +34,7 @@ data class LightningUiState(
     val isHardwareFlashAvailable: Boolean = true,
     val isLightPanelMode: Boolean = false,
     val showTipsDialog: Boolean = false,
-    // Custom strike builder parameters
+    // Custom strike builder parameters (reserved for future UI controls)
     val customBurstCount: Int = 3,
     val customOnDurationMs: Long = 60L,
     val customOffDurationMs: Long = 30L
@@ -109,7 +109,7 @@ class LightningViewModel(application: Application) : AndroidViewModel(applicatio
     }
 
     /**
-     * Trigger an instant lightning strike using the current active preset.
+     * Triggers an instant lightning strike using the currently selected mode/preset.
      */
     fun triggerInstantStrike() {
         if (_uiState.value.isStriking) return
@@ -121,21 +121,27 @@ class LightningViewModel(application: Application) : AndroidViewModel(applicatio
     }
 
     /**
-     * Start a countdown timer (e.g. 3s, 5s, 10s) before firing the lightning bolt,
-     * allowing the photographer to prepare camera shutter and focus.
+     * Starts a countdown before firing a strike, so the user can sync camera exposure.
      */
     fun startCountdownStrike(seconds: Int) {
         if (_uiState.value.countdownRemaining != null || _uiState.value.isStriking) return
 
         countdownJob?.cancel()
         countdownJob = viewModelScope.launch {
-            _uiState.value = _uiState.value.copy(countdownRemaining = seconds)
-            for (i in seconds downTo 1) {
-                _uiState.value = _uiState.value.copy(countdownRemaining = i)
-                delay(1000L)
+            try {
+                val safeSeconds = seconds.coerceIn(1, 30)
+                for (i in safeSeconds downTo 1) {
+                    _uiState.value = _uiState.value.copy(countdownRemaining = i)
+                    delay(1000L)
+                }
+                _uiState.value = _uiState.value.copy(countdownRemaining = null)
+                executeStrikeSequence(getEffectivePulses())
+            } finally {
+                // If canceled mid-countdown, clear the timer UI state.
+                if (_uiState.value.countdownRemaining != null) {
+                    _uiState.value = _uiState.value.copy(countdownRemaining = null)
+                }
             }
-            _uiState.value = _uiState.value.copy(countdownRemaining = null)
-            executeStrikeSequence(getEffectivePulses())
         }
     }
 
@@ -146,7 +152,7 @@ class LightningViewModel(application: Application) : AndroidViewModel(applicatio
     }
 
     /**
-     * Toggle the automated storm simulation loop.
+     * Toggles the automated storm simulation loop.
      */
     fun toggleAutoStorm() {
         if (_uiState.value.isAutoRunning) {
@@ -175,10 +181,13 @@ class LightningViewModel(application: Application) : AndroidViewModel(applicatio
         autoStormJob?.cancel()
         autoStormJob = null
         _uiState.value = _uiState.value.copy(isAutoRunning = false)
+        flashController.stopActiveOutputs()
     }
 
     private suspend fun executeStrikeSequence(pulses: List<FlashPulse>) {
-        val totalMs = pulses.sumOf { it.onDurationMs + it.offDurationMs }
+        if (pulses.isEmpty()) return
+
+        val totalMs = pulses.sumOf { it.onDurationMs.coerceAtLeast(0L) + it.offDurationMs.coerceAtLeast(0L) }
         _uiState.value = _uiState.value.copy(
             isStriking = true,
             totalStrikesFired = _uiState.value.totalStrikesFired + 1,
